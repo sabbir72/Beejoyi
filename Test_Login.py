@@ -6,7 +6,7 @@ from conftest import browser, page
 
 
 def test_BeeJoyi_side(page) :
-        page.goto("https://beejoyi.com/" , timeout=3000)
+        page.goto("https://beejoyi.com/")
         page.get_by_role("link", name="Sign In").click()
         # login process
         USER= page.get_by_role("textbox", name="* Email")
@@ -55,17 +55,68 @@ def test_BeeJoyi_side(page) :
         page.get_by_text("Free", exact=True).wait_for()
         page.get_by_text("Free", exact=True).click()
 
-
-        Contest_Deadline = page.get_by_role("textbox", name="* Contest Deadline")
+        # Contest_Deadline===============================
+        Contest_Deadline = page.get_by_role('textbox', name='Contest Deadline')
         Contest_Deadline.click()
 
-        page.get_by_title("-11-22").locator("div").click()
-        EndDate=page.get_by_role("textbox", name="End date")
-        EndDate.first.click()
-        page.get_by_title("-11-23").locator("div").click()
+        StartDate= page.get_by_text('24', exact=True).nth(1)
+        StartDate.click()
 
-        # page.get_by_text("30").nth(2).click()
-        # page.get_by_role("textbox", name="* Enrollment Deadline").click()
+        EndDateClick=page.get_by_role('textbox', name='End date').nth(0)
+        EndDateClick.click()
+
+        EndDate= page.locator("//td[@title='2025-12-25']//div")
+        EndDate.click()
+
+        # Enrollment_Deadline===============================
+        # Enrollment_Deadline = page.locator('#enrollmentDateRange')
+        # Enrollment_Deadline.click()
+
+        # ED_SDate= page.locator("/html[1]/body[1]/div[5]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/table[1]/tbody[1]/tr[5]/td[2]/div[1]")
+        # ED_SDate.click()
+
+        # ED_EndDateClick= page.get_by_role("textbox", name="End date").nth(1)
+        # ED_EndDateClick.click()
+
+        # ED_EndDate= page.locator("//td[@title='2025-12-10']//div")
+        # ED_EndDate.click()
+        
+
+        TotalRound= page.get_by_role("spinbutton", name="* Total Rounds")
+        TotalRound.click()
+        TotalRound.fill("1")
+
+        Rewards=page.get_by_role("textbox", name="* Total Rewards")
+        Rewards.click()
+        Rewards.fill("Books")
+
+        ShortDescription= page.get_by_role("textbox", name="* Short Description")
+        ShortDescription.click()
+        ShortDescription.fill("hello")
+
+       
+        Description=page.locator(".ql-editor")
+        Description.click()
+        Description.fill("Hello for learn")
+
+        Eligibility=page.get_by_role("textbox", name="* Eligibility")
+        Eligibility.click()
+        Eligibility.fill("Open for Everyonehgdkjlsldkshdlsdks")
+
+         # Enrollment_Deadline===============================
+        Enrollment_Deadline = page.locator('#enrollmentDateRange')
+        Enrollment_Deadline.scroll_into_view_if_needed()
+        Enrollment_Deadline.click()
+
+        ED_SDate= page.locator("/html[1]/body[1]/div[5]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/table[1]/tbody[1]/tr[5]/td[2]/div[1]")
+        ED_SDate.click()
+
+        ED_EndDateClick= page.get_by_role("textbox", name="End date").nth(1)
+        ED_EndDateClick.click()
+
+        ED_EndDate= page.locator("//td[@title='2025-12-10']//div")
+        ED_EndDate.click()
+
         # page.get_by_text("21", exact=True).nth(3).click()
         # page.get_by_role("textbox", name="End date").nth(1).click()
         # page.get_by_text("21", exact=True).nth(3).click()
