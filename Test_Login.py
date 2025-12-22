@@ -1,4 +1,5 @@
 
+from os import name
 import re
 from playwright.sync_api import sync_playwright
 
@@ -6,7 +7,7 @@ from conftest import browser, page
 
 
 def test_BeeJoyi_side(page) :
-        page.goto("https://beejoyi.com/")
+        page.goto("https://beejoyi.vercel.app/")
         page.get_by_role("link", name="Sign In").click()
         # login process
         USER= page.get_by_role("textbox", name="* Email")
@@ -23,8 +24,7 @@ def test_BeeJoyi_side(page) :
 
 
         # navigation Manu 
-        ProfileClick=page.get_by_role("img", name="SABBIR")
-        ProfileClick.click()
+        page.get_by_role('img', name='SABBIR').click()
         print("Profile Clicked Successfully")
 
         AdminButton=page.get_by_role("link", name="Admin panel icon Admin")
@@ -69,74 +69,70 @@ def test_BeeJoyi_side(page) :
         EndDate.click()
 
         # Enrollment_Deadline===============================
-        # Enrollment_Deadline = page.locator('#enrollmentDateRange')
-        # Enrollment_Deadline.click()
+        Enrollment_Deadline = page.locator('#enrollmentDateRange')
+        Enrollment_Deadline.click()
 
-        # ED_SDate= page.locator("/html[1]/body[1]/div[5]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/table[1]/tbody[1]/tr[5]/td[2]/div[1]")
-        # ED_SDate.click()
+        ED_SDate= page.get_by_role("textbox", name="Enrollment Deadline")
+        ED_SDate.fill("2025-12-27")
 
-        # ED_EndDateClick= page.get_by_role("textbox", name="End date").nth(1)
-        # ED_EndDateClick.click()
+        ED_EndDateClick= page.get_by_role("textbox", name="End date").nth(1)
+        ED_EndDateClick.click()
 
-        # ED_EndDate= page.locator("//td[@title='2025-12-10']//div")
-        # ED_EndDate.click()
+        ED_EndDate= page.get_by_role('textbox', name='End date').nth(1)
+        ED_EndDate.fill("2025-12-27")
         
-
+        # rounds======================================= 
         TotalRound= page.get_by_role("spinbutton", name="* Total Rounds")
         TotalRound.click()
         TotalRound.fill("1")
+
+        # Rewards=======================================
 
         Rewards=page.get_by_role("textbox", name="* Total Rewards")
         Rewards.click()
         Rewards.fill("Books")
 
+        # Description Section Filling =======================
+
         ShortDescription= page.get_by_role("textbox", name="* Short Description")
         ShortDescription.click()
         ShortDescription.fill("hello")
 
-       
+        # Description Section Filling =======================
         Description=page.locator(".ql-editor")
         Description.click()
         Description.fill("Hello for learn")
 
+        # Eligibility Section Filling =======================
+
         Eligibility=page.get_by_role("textbox", name="* Eligibility")
         Eligibility.click()
+        Eligibility.scroll_into_view_if_needed()
         Eligibility.fill("Open for Everyonehgdkjlsldkshdlsdks")
 
-         # Enrollment_Deadline===============================
-        Enrollment_Deadline = page.locator('#enrollmentDateRange')
-        Enrollment_Deadline.scroll_into_view_if_needed()
-        Enrollment_Deadline.click()
+        # Upload Thumbnail Image =======================
+        Thumbnail = page.locator(
+        'div.flex.flex-col.items-center.justify-center.gap-2'
+        )
 
-        ED_SDate= page.locator("/html[1]/body[1]/div[5]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/table[1]/tbody[1]/tr[5]/td[2]/div[1]")
-        ED_SDate.click()
+        Thumbnail.scroll_into_view_if_needed()
 
-        ED_EndDateClick= page.get_by_role("textbox", name="End date").nth(1)
-        ED_EndDateClick.click()
+        with page.expect_file_chooser() as fc:
+            Thumbnail.click()
 
-        ED_EndDate= page.locator("//td[@title='2025-12-10']//div")
-        ED_EndDate.click()
+        file_chooser = fc.value
+        file_chooser.set_files(r"F:\playwriteProject\Beejoyi\Image\test.png")
 
-        # page.get_by_text("21", exact=True).nth(3).click()
-        # page.get_by_role("textbox", name="End date").nth(1).click()
-        # page.get_by_text("21", exact=True).nth(3).click()
-        # page.get_by_role("textbox", name="* Total Rewards").click()
-        # page.get_by_role("textbox", name="* Total Rewards").fill("Books")
-        # page.get_by_role("textbox", name="* Short Description").click()
-        # page.get_by_role("textbox", name="* Short Description").fill("hello test")
-        # page.get_by_role("paragraph").filter(has_text=re.compile(r"^$")).click()
-        # page.locator(".ql-editor").fill("hello for lean")
-        # page.get_by_role("textbox", name="* Eligibility").click()
-        # page.get_by_role("textbox", name="* Eligibility").fill("Open for Everyone hello")
-        # page.locator("div").filter(has_text=re.compile(r"^Upload Contest Image$")).nth(5).click()
-        # page.get_by_text("Create New Contest - Admin Panel | BeeJoyiOpen navigation").set_input_files("pexels-pok-rie-33563-295813.jpg")
-        # page.get_by_role("switch", name="Is featured :").click()
-        # page.get_by_role("switch", name="Is extended enrollment :").click()
-        # page.get_by_role("button", name="Create Contest").click()
-        # page.goto("https://beejoyi.com/admin/competitions")
-        page.screenshot(path="final_screenshot.png")
-        print("f Screenshot Taken: final_screenshot.png")
-
-
-        input("Press ENTER to close the browser...")
+        # Submit the Form
         print("Browser Closed Successfully!")
+
+
+        Featured=page.locator('#isFeatured > span.ant-switch-inner')
+        Featured.click()
+
+        Extend=page.locator('#isExtendedEnrollment > span.ant-switch-inner')
+        Extend.click()
+
+
+        SubmitButton=page.get_by_role("button", name="Create Contest")
+        SubmitButton.click()
