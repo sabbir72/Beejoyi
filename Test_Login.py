@@ -69,17 +69,16 @@ def test_BeeJoyi_side(page) :
         EndDate.click()
 
         # Enrollment_Deadline===============================
-        Enrollment_Deadline = page.locator('#enrollmentDateRange')
-        Enrollment_Deadline.click()
+        page.get_by_role("textbox", name="* Enrollment Deadline").click()
+        page.get_by_text("23").nth(2).click()
+        page.get_by_text("25").nth(2).click()
 
-        ED_SDate= page.get_by_role("textbox", name="Enrollment Deadline")
-        ED_SDate.fill("2025-12-27")
+        # ED_SDate= page.locator("#enrollmentDateRange")
+        # ED_SDate.fill("2025-12-27")
 
-        ED_EndDateClick= page.get_by_role("textbox", name="End date").nth(1)
-        ED_EndDateClick.click()
 
-        ED_EndDate= page.get_by_role('textbox', name='End date').nth(1)
-        ED_EndDate.fill("2025-12-27")
+        # ED_EndDate=page.get_by_placeholder('End date').nth(1)
+        # ED_EndDate.fill("2025-12-27")
         
         # rounds======================================= 
         TotalRound= page.get_by_role("spinbutton", name="* Total Rounds")
@@ -96,12 +95,12 @@ def test_BeeJoyi_side(page) :
 
         ShortDescription= page.get_by_role("textbox", name="* Short Description")
         ShortDescription.click()
-        ShortDescription.fill("hello")
+        ShortDescription.fill("hellowwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww")
 
         # Description Section Filling =======================
         Description=page.locator(".ql-editor")
         Description.click()
-        Description.fill("Hello for learn")
+        Description.fill("Hello for learn aaaaaaaaaaawwwwwwww")
 
         # Eligibility Section Filling =======================
 
