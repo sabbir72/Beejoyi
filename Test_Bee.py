@@ -9,7 +9,7 @@ def test_BeeJoyi_login(page: Page):
     Test safe login to Beejoyi, click profile.
     Captures screenshot on failure automatically.
     """
-
+#test
     try:
         # Navigate to home page
         page.goto("https://beejoyi.com/")
